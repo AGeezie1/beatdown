@@ -18,7 +18,6 @@ start_time = time.time()
 
 music.start_music()
 
-# Create window
 screen = pygame.display.set_mode((WIDTH, HEIGHT))
 
 pygame.display.set_caption("BEATDOWN")
@@ -39,7 +38,9 @@ triangle_points = [(25,0),(25,50),(50,25)]
 elapsed_time = 0
 y_speed = 2
 
-
+font = pygame.font.Font(None, 36)
+t = "hi"
+text = font.render(t, True, (255, 255, 255))
 
 class TargetNote:
     def __init__(self,x,y,width,hight,player_number,button):
@@ -94,11 +95,12 @@ og_image = pygame.image.load("push.gif")
 
 image = pygame.transform.scale(og_image, (150,100))
 class Player:
-    def __init__(self,x,y,width,hight):
+    def __init__(self,x,y,width,hight,win):
         self.x = x
         self.y = y
         self.width = width
         self.hight = hight
+        self.win = win
         
         #self.rect = pygame.Rect(self.x,self.y,self.width,self.hight)
         #self.center = self.rect.center
@@ -110,7 +112,29 @@ class Player:
         screen.blit(self.image,self.rect)
 
     def move(self):
-        self.rect.x += tilt / 100
+        if not self.win:
+            self.rect.x += tilt / 100
+
+    def win_detection(self):  
+        # platform data Platform(100,250,600,350,(150,230,100)) x,y,width,hight,color
+        # left edge is at (100,250)
+        # right edge is at (700, 250)
+        global t
+        if self.rect.x > 600:
+            self.win = True
+            t = "PLAYER ONE WINS!!!!"
+            text = font.render(t, True, (255, 255, 255))
+            screen.blit(text, (525, 100))
+
+            
+        if self.rect.x < 25: 
+            self.win = True
+            t = "PLAYER TWO WINS!!!"
+            text = font.render(t, True, (255, 255, 255))
+            screen.blit(text, (25, 100))
+
+            
+            
 
 
 
@@ -175,6 +199,9 @@ running = True
 #this indecates which player is currently winning the lead function shows it
 tilt = 0
 #this is called every time you press a note button
+
+
+
 def update_tilt(player, score):
     global tilt
     if player == 1:
@@ -184,18 +211,9 @@ def update_tilt(player, score):
 
 #if the score is more than 0 then that means player 1's button presses were closer than player 2s
 #and vice versa
-def lead():
-    if tilt <  0:
-        print("player 1 is more accurate!")
-    if tilt > 0:
-        print("player 2 is more accurate")
-
-    print(f"tilt = {tilt}")
 
 
-every_sec = 0
-
-player = Player(400,200,300,220)
+player = Player(400,200,300,220,False)
 
 while running:
     #events
@@ -306,15 +324,11 @@ while running:
             if note.rect.y <= 200:
                 note.hide()
 
-    every_sec += 1
-
-    if every_sec == 60:
-        lead()
-        every_sec = 0
+    
 
     player.draw()
     player.move()
-
+    player.win_detection()
     
     pygame.display.flip()
     
