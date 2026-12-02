@@ -140,18 +140,6 @@ class Player:
 
 
 # 0 = right, 2 = down, 1 = left, 3 = up
-'''
-INFO FOR STARTING POSITIONS 
-player_1_left = NoteButton(100,550,50,50,1,2)
-player_1_down = NoteButton(160,550,50,50,1,1)
-player_1_up = NoteButton(210,550,50,50,1,3)
-player_1_right = NoteButton(260,550,50,50,1,0)
-
-player_2_left = NoteButton(450,550,50,50,2,2)
-player_2_down = NoteButton(510,550,50,50,2,1)
-player_2_up = NoteButton(560,550,50,50,2,3)
-player_2_right = NoteButton(610,550,50,50,2,0)
-'''
 p1_left_target = TargetNote(100,250,50,50,1,1)
 p1_down_target = TargetNote(160,250,50,50,1,2)
 p1_up_target = TargetNote(210,250,50,50,1,3)
